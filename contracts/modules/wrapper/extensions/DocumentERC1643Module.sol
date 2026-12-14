@@ -11,7 +11,9 @@ import {IERC1643} from "../../../interfaces/tokenization/draft-IERC1643.sol";
  */
 abstract contract DocumentERC1643Module is Initializable, IERC1643 {
     bytes32 public constant DOCUMENT_ROLE = keccak256("DOCUMENT_ROLE");
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.DocumentERC1643Module")) - 1)) & ~bytes32(uint256(0xff))
+    // ERC-7201 slot as deployed in v3.3.0. It is NOT erc7201("CMTAT.storage.DocumentERC1643Module")
+    // (that would be 0x105ec99312171da7d0855ccbc168a505e8ff4d7173a202852970008b9f65b600), so it stays a literal:
+    // replacing it with the builtin would move the documents of every deployed proxy.
     bytes32 private constant DocumentERC1643ModuleStorageLocation = 0x24fbb1cf6345ced60d5278ef6f68f4f7576fd9068704b4c8f1eec8f0bbd8a200;
 
     struct DocumentERC1643ModuleStorage {

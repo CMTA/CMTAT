@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /* ==== Module === */
 import {ExtraInformationModule} from "../extensions/ExtraInformationModule.sol";
@@ -15,8 +15,7 @@ import {IERC7551Document} from "../../../interfaces/tokenization/draft-IERC7551.
  */
 abstract contract ERC7551Module is ExtraInformationModule, IERC7551Document {
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.ERC7551Module")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant ERC7551ModuleStorageLocation = 0x2727314c926b592b6f70e7d6d2e4677ebcac070f293306927f71fe77858eec00;
+    bytes32 private constant ERC7551ModuleStorageLocation = bytes32(erc7201("CMTAT.storage.ERC7551Module"));
 
     /* ==== ERC-7201 State Variables === */
     struct ERC7551ModuleStorage {
@@ -81,8 +80,9 @@ abstract contract ERC7551Module is ExtraInformationModule, IERC7551Document {
 
     /* ============ ERC-7201 ============ */
     function _getERC7551ModuleStorage() private pure returns (ERC7551ModuleStorage storage $) {
+        bytes32 location = ERC7551ModuleStorageLocation;
         assembly {
-            $.slot := ERC7551ModuleStorageLocation
+            $.slot := location
         }
     }
 }

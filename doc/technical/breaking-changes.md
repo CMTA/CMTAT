@@ -43,7 +43,7 @@ ERC-7201 namespaces in v3.3.0 that differ from v3.2.0:
 | --- | --- | --- |
 | `CMTAT.storage.ERC20BaseModule` (`0x9bd8d607…3a00`) | `uint8 _decimals; string _name; string _symbol;` | `uint8 _decimals;` (trailing fields removed) |
 | `CMTAT.storage.TokenAttributeModule` (`0xc541cfc0…6d00`) | — | `string _name; string _symbol;` **(new)** |
-| `CMTAT.storage.DocumentERC1643Module` (`0x24fbb1cf…a200`) | — | `mapping(bytes32 => Document) _documents; mapping(bytes32 => uint256) _documentKey; bytes32[] _documentNames;` **(new)** |
+| `DocumentERC1643Module` (`0x24fbb1cf…a200`, a literal that does not derive from `CMTAT.storage.DocumentERC1643Module`) | — | `mapping(bytes32 => Document) _documents; mapping(bytes32 => uint256) _documentKey; bytes32[] _documentNames;` **(new)** |
 | `CMTAT.storage.DocumentEngineModule` (`0xbd090560…2700`) | used by every variant except Light | layout unchanged, **no longer used by any shipped variant** |
 | `CMTAT.storage.SnapshotEngineModule` (`0x1387b97d…`) | used by every variant except Light | layout unchanged, used only by Snapshot, Debt and DebtEngine |
 | `CMTAT.storage.HolderListModule` (`0x93edd371…ca00`) | — | `EnumerableSet.AddressSet _holders;` **(new, HolderList variant only)** |
@@ -239,7 +239,7 @@ An upgrade from v3.0.0 to v3.3.0 must handle **all** the items of v3.2.0 and v3.
 | --- | --- | --- |
 | Debt variant | `DebtModule` + `DebtEngineModule` | `DebtModule` only |
 | DebtEngine support | Debt variant | new **DebtEngine** variant (`CMTATStandaloneDebtEngine` / `CMTATUpgradeableDebtEngine`) |
-| Engine address storage | trailing field `_debtEngine` of `DebtModuleStorage` in `CMTAT.storage.DebtModule` | `CMTAT.storage.DebtEngineModule` (`0xcd6e7f8f…6d00`) |
+| Engine address storage | trailing field `_debtEngine` of `DebtModuleStorage` in `CMTAT.storage.DebtModule` | `DebtEngineModule` (`0xcd6e7f8f…6d00`, namespace without the `CMTAT.storage.` prefix) |
 
 The on-chain debt data (`_debt`, `_creditEvents`) stays in `CMTAT.storage.DebtModule`. The engine address does not
 follow: after an upgrade, the token no longer reaches the DebtEngine.

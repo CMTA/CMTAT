@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /* ==== OpenZeppelin === */
 import {ERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol";
@@ -23,8 +23,7 @@ abstract contract ERC20EnforcementModuleInternal is ERC20Upgradeable, IERC7943Fu
     error CMTAT_ERC20EnforcementModule_ValueEqualCurrentFrozenTokens();
     error CMTAT_ERC20EnforcementModule_SelfTransferNotAllowed();
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.ERC20EnforcementModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant ERC20EnforcementModuleStorageLocation = 0x9d8059a24cb596f1948a937c2c163cf14465c2a24abfd3cd009eec4ac4c39800;
+    bytes32 private constant ERC20EnforcementModuleStorageLocation = bytes32(erc7201("CMTAT.storage.ERC20EnforcementModule"));
 
     /* ==== ERC-7201 State Variables === */
     struct ERC20EnforcementModuleStorage {
@@ -202,8 +201,9 @@ abstract contract ERC20EnforcementModuleInternal is ERC20Upgradeable, IERC7943Fu
 
     /* ============ ERC-7201 ============ */
     function _getEnforcementModuleStorage() private pure returns (ERC20EnforcementModuleStorage storage $) {
+        bytes32 location = ERC20EnforcementModuleStorageLocation;
         assembly {
-            $.slot := ERC20EnforcementModuleStorageLocation
+            $.slot := location
         }
     }
 }

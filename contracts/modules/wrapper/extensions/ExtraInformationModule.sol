@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /* ==== Openzeppelin === */
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
@@ -17,8 +17,7 @@ import {ICMTATBase} from "../../../interfaces/tokenization/ICMTAT.sol";
 abstract contract ExtraInformationModule is Initializable, ICMTATBase {
      bytes32 public constant EXTRA_INFORMATION_ROLE = keccak256("EXTRA_INFORMATION_ROLE");
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.ExtraInformationModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant ExtraInformationModuleStorageLocation = 0xd2d5d34c4a4dea00599692d3257c0aebc5e0359176118cd2364ab9b008c2d100;
+    bytes32 private constant ExtraInformationModuleStorageLocation = bytes32(erc7201("CMTAT.storage.ExtraInformationModule"));
 
     /* ==== ERC-7201 State Variables === */
     struct ExtraInformationModuleStorage {
@@ -170,8 +169,9 @@ abstract contract ExtraInformationModule is Initializable, ICMTATBase {
 
     /* ============ ERC-7201 ============ */
     function _getExtraInformationModuleStorage() private pure returns (ExtraInformationModuleStorage storage $) {
+        bytes32 location = ExtraInformationModuleStorageLocation;
         assembly {
-            $.slot := ExtraInformationModuleStorageLocation
+            $.slot := location
         }
     }
 }

@@ -91,6 +91,7 @@ test
 │   │   │       ├── CMTATUpgradeable.json
 │   │   │       └── DocumentEngineMock.json
 │   │   ├── Proxy.test.js
+│   │   ├── StorageSlots.test.js
 │   │   ├── UpgradeFromV320.test.js
 │   │   ├── UpgradeProxyCommon.js
 │   │   ├── UpgradeProxy.test.js

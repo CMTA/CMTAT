@@ -27,7 +27,7 @@ See [OpenZeppelin Upgrades Plugins](https://docs.openzeppelin.com/upgrades-plugi
 
 CMTAT implements [ERC-7201](https://eips.ethereum.org/EIPS/eip-7201) for namespaced storage locations. This ensures storage slots are deterministic and do not collide across upgrades or when modules are composed.
 
-Each module stores its state under a fixed `bytes32` slot derived from a namespace string. See [`deployment.md`](./deployment.md) for the full slot table.
+Each module stores its state under a fixed `bytes32` slot derived from a namespace string with the `erc7201` compiler builtin. See [`deployment.md`](./deployment.md) for the full slot table and the two slots that do not follow the `CMTAT.storage.<Module>` pattern.
 
 ## Upgrading an Existing Proxy to v3.3.0
 

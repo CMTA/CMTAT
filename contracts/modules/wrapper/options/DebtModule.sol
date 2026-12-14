@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /* ==== Engine === */
 import {ICMTATDebt, ICMTATCreditEvents} from "../../../interfaces/engine/IDebtEngine.sol";
@@ -16,8 +16,7 @@ abstract contract DebtModule is IDebtModule {
     /* ============ State Variables ============ */
     bytes32 public constant DEBT_ROLE = keccak256("DEBT_ROLE");
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.DebtModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant DebtModuleStorageLocation = 0xf8a315cc5f2213f6481729acd86e55db7ccc930120ccf9fb78b53dcce75f7c00;
+    bytes32 private constant DebtModuleStorageLocation = bytes32(erc7201("CMTAT.storage.DebtModule"));
  
     /* ==== ERC-7201 State Variables === */
     struct DebtModuleStorage {
@@ -99,8 +98,9 @@ abstract contract DebtModule is IDebtModule {
     function _authorizeDebtManagement() internal virtual;
     /* ============ ERC-7201 ============ */
     function _getDebtModuleStorage() internal pure returns (DebtModuleStorage storage $) {
+        bytes32 location = DebtModuleStorageLocation;
         assembly {
-            $.slot := DebtModuleStorageLocation
+            $.slot := location
         }
     }
 }

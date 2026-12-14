@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /* ==== OpenZeppelin=== */
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
@@ -17,8 +17,7 @@ import {IDocumentEngineModule} from "../../../interfaces/modules/IDocumentEngine
 abstract contract DocumentEngineModule is Initializable, IDocumentEngineModule {
     /* ============ ERC-7201 ============ */
     bytes32 public constant DOCUMENT_ENGINE_ROLE = keccak256("DOCUMENT_ENGINE_ROLE");
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.DocumentEngineModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant DocumentEngineModuleStorageLocation = 0xbd0905600c85d707dc53eba2e146c1c2527cd32ac3ff6b86846155151b3e2700;
+    bytes32 private constant DocumentEngineModuleStorageLocation = bytes32(erc7201("CMTAT.storage.DocumentEngineModule"));
     /* ==== ERC-7201 State Variables === */
     struct DocumentEngineModuleStorage {
         IERC1643  _documentEngine;
@@ -133,8 +132,9 @@ abstract contract DocumentEngineModule is Initializable, IDocumentEngineModule {
 
     /* ============ ERC-7201 ============ */
     function _getDocumentEngineModuleStorage() private pure returns (DocumentEngineModuleStorage storage $) {
+        bytes32 location = DocumentEngineModuleStorageLocation;
         assembly {
-            $.slot := DocumentEngineModuleStorageLocation
+            $.slot := location
         }
     } 
 }

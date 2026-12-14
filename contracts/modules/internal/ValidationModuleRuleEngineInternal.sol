@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /* ==== OpenZeppelin === */
 import {ContextUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol";
@@ -24,8 +24,7 @@ abstract contract ValidationModuleRuleEngineInternal is
     */
     event RuleEngine(IRuleEngine indexed newRuleEngine);
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.ValidationModuleRuleEngineInternal")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant ValidationModuleRuleEngineStorageLocation = 0x77c8cc897d160e7bf5b10921804e357da17ae27460d4a6b5d9b27ffddf159d00;
+    bytes32 private constant ValidationModuleRuleEngineStorageLocation = bytes32(erc7201("CMTAT.storage.ValidationModuleRuleEngineInternal"));
     /* ==== ERC-7201 State Variables === */
     struct ValidationModuleRuleEngineStorage {
         IRuleEngine _ruleEngine;
@@ -72,8 +71,9 @@ abstract contract ValidationModuleRuleEngineInternal is
 
     /* ============ ERC-7201 ============ */
     function _getValidationModuleRuleEngineStorage() private pure returns (ValidationModuleRuleEngineStorage storage $) {
+        bytes32 location = ValidationModuleRuleEngineStorageLocation;
         assembly {
-            $.slot := ValidationModuleRuleEngineStorageLocation
+            $.slot := location
         }
     }
 }
