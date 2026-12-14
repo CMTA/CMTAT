@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /* ==== OpenZeppelin === */
 import {ERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol";
@@ -18,8 +18,7 @@ import {IERC20BatchBalance} from "../../../interfaces/engine/ISnapshotEngine.sol
  */
 abstract contract ERC20BaseModule is ERC20Upgradeable, IERC20Allowance, IERC20BatchBalance{
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.ERC20BaseModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant ERC20BaseModuleStorageLocation = 0x9bd8d607565c0370ae5f91651ca67fd26d4438022bf72037316600e29e6a3a00;
+    bytes32 private constant ERC20BaseModuleStorageLocation = bytes32(erc7201("CMTAT.storage.ERC20BaseModule"));
     /* ==== ERC-7201 State Variables === */
     struct ERC20BaseModuleStorage {
         uint8 _decimals;
@@ -94,8 +93,9 @@ abstract contract ERC20BaseModule is ERC20Upgradeable, IERC20Allowance, IERC20Ba
     //////////////////////////////////////////////////////////////*/
     /* ============ ERC-7201 ============ */
     function _getERC20BaseModuleStorage() private pure returns (ERC20BaseModuleStorage storage $) {
+        bytes32 location = ERC20BaseModuleStorageLocation;
         assembly {
-            $.slot := ERC20BaseModuleStorageLocation
+            $.slot := location
         }
     }
 }

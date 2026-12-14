@@ -1,6 +1,6 @@
 //SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /**
 * @title Example migration of `name` / `symbol` for proxies upgraded from CMTAT v3.2.0 or earlier.
@@ -21,8 +21,7 @@ pragma solidity ^0.8.24;
 * admin in the meantime. See doc/technical/breaking-changes.md (S1).
 */
 abstract contract CMTATV33TokenAttributeMigration {
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.ERC20BaseModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant LegacyERC20BaseModuleStorageLocation = 0x9bd8d607565c0370ae5f91651ca67fd26d4438022bf72037316600e29e6a3a00;
+    bytes32 private constant LegacyERC20BaseModuleStorageLocation = bytes32(erc7201("CMTAT.storage.ERC20BaseModule"));
 
     /// @dev `ERC20BaseModuleStorage` layout up to v3.2.0.
     struct LegacyERC20BaseModuleStorage {
@@ -41,8 +40,9 @@ abstract contract CMTATV33TokenAttributeMigration {
     }
 
     function _getLegacyERC20BaseModuleStorage() private pure returns (LegacyERC20BaseModuleStorage storage $) {
+        bytes32 location = LegacyERC20BaseModuleStorageLocation;
         assembly {
-            $.slot := LegacyERC20BaseModuleStorageLocation
+            $.slot := location
         }
     }
 }

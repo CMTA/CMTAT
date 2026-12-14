@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /* ==== Engine === */
 import {IDebtEngine, ICMTATDebt, ICMTATCreditEvents} from "../../../interfaces/engine/IDebtEngine.sol";
@@ -16,8 +16,9 @@ abstract contract DebtEngineModule is IDebtEngineModule {
     /* ============ State Variables ============ */
     bytes32 public constant DEBT_ENGINE_ROLE = keccak256("DEBT_ENGINE_ROLE");
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.DebtEngineModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant DebtEngineModuleStorageLocation = 0xcd6e7f8fdfee4389651c62f4d8dd0b8f0f4b97b1582a8419b0c53664203c6d00;
+    // The deployed slot derives from "DebtEngineModule", without the "CMTAT.storage." prefix used by the other modules.
+    // Keep this namespace: changing it moves the storage of every deployed DebtEngine proxy.
+    bytes32 private constant DebtEngineModuleStorageLocation = bytes32(erc7201("DebtEngineModule"));
  
     /* ==== ERC-7201 State Variables === */
     struct DebtModuleStorage {
@@ -103,8 +104,9 @@ abstract contract DebtEngineModule is IDebtEngineModule {
     function _authorizeDebtEngineManagement() internal virtual;
     /* ============ ERC-7201 ============ */
     function _getDebtEngineModuleStorage() internal pure returns (DebtModuleStorage storage $) {
+        bytes32 location = DebtEngineModuleStorageLocation;
         assembly {
-            $.slot := DebtEngineModuleStorageLocation
+            $.slot := location
         }
     }
 }

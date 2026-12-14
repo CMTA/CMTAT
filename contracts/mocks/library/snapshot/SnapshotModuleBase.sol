@@ -1,6 +1,6 @@
 //SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {Arrays} from '@openzeppelin/contracts/utils/Arrays.sol';
@@ -41,8 +41,7 @@ abstract contract SnapshotModuleBase is Initializable {
     event SnapshotUnschedule(uint256 indexed time);
 
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.SnapshotModuleBase")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant SnapshotModuleBaseStorageLocation = 0x649d9af4a0486294740af60c5e3bf61210e7b49108a80b1f369042ea9fd02000;
+    bytes32 private constant SnapshotModuleBaseStorageLocation = bytes32(erc7201("CMTAT.storage.SnapshotModuleBase"));
     /* ==== ERC-7201 State Variables === */
     struct SnapshotModuleBaseStorage {
         /**
@@ -479,8 +478,9 @@ abstract contract SnapshotModuleBase is Initializable {
 
     /* ============ ERC-7201 ============ */
     function _getSnapshotModuleBaseStorage() internal pure returns (SnapshotModuleBaseStorage storage $) {
+        bytes32 location = SnapshotModuleBaseStorageLocation;
         assembly {
-            $.slot := SnapshotModuleBaseStorageLocation
+            $.slot := location
         }
     }
 }

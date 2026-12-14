@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 import {IGetCCIPAdmin} from "../../../interfaces/technical/IGetCCIPAdmin.sol";
 /**
@@ -13,8 +13,7 @@ import {IGetCCIPAdmin} from "../../../interfaces/technical/IGetCCIPAdmin.sol";
 abstract contract CCIPModule is IGetCCIPAdmin {
     /* ============ Error ============ */
     error CMTAT_CCIPModule_SameValue();
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.CCIPModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant CCIPModuleStorageLocation = 0x364fbfd89c0eee55bbc8dd10b1a9bf3e04fba9f3ee606f4c79a82f9941ad7a00;
+    bytes32 private constant CCIPModuleStorageLocation = bytes32(erc7201("CMTAT.storage.CCIPModule"));
  
     /* ==== ERC-7201 State Variables === */
     struct CCIPModuleStorage {
@@ -65,8 +64,9 @@ abstract contract CCIPModule is IGetCCIPAdmin {
 
   /* ============ ERC-7201 ============ */
   function _getCCIPModuleStorage() internal pure returns (CCIPModuleStorage storage $) {
+        bytes32 location = CCIPModuleStorageLocation;
         assembly {
-            $.slot := CCIPModuleStorageLocation
+            $.slot := location
         }
     }
 }

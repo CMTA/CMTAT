@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 /* ==== OpenZeppelin === */
 import {ERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol";
 import {EnumerableSet} from "@openzeppelin/contracts/utils/structs/EnumerableSet.sol";
@@ -26,8 +26,7 @@ abstract contract HolderListModule is ERC20Upgradeable, IHolderListModule {
     using EnumerableSet for EnumerableSet.AddressSet;
 
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.HolderListModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant HolderListModuleStorageLocation = 0x93edd3717dec98b474d42a698cc89715a70e7eaf60a2dff7170cc742b7b8ca00;
+    bytes32 private constant HolderListModuleStorageLocation = bytes32(erc7201("CMTAT.storage.HolderListModule"));
 
     /* ==== ERC-7201 State Variables === */
     struct HolderListModuleStorage {
@@ -118,8 +117,9 @@ abstract contract HolderListModule is ERC20Upgradeable, IHolderListModule {
 
     /* ============ ERC-7201 ============ */
     function _getHolderListModuleStorage() private pure returns (HolderListModuleStorage storage $) {
+        bytes32 location = HolderListModuleStorageLocation;
         assembly {
-            $.slot := HolderListModuleStorageLocation
+            $.slot := location
         }
     }
 }

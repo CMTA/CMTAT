@@ -1,6 +1,6 @@
 //SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 import {ContextUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/ContextUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
@@ -15,8 +15,7 @@ abstract contract AllowlistModuleInternal is
     ContextUpgradeable
 {
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.AllowlistModuleInternal")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant AllowlistModuleInternalStorageLocation = 0x53076eaf2d1e2f915f2e0487c9f92cca686c37fd47bf11f95f0da313b2809800;
+    bytes32 private constant AllowlistModuleInternalStorageLocation = bytes32(erc7201("CMTAT.storage.AllowlistModuleInternal"));
     
     /* ==== ERC-7201 State Variables === */
     struct AllowlistModuleInternalStorage {
@@ -84,8 +83,9 @@ abstract contract AllowlistModuleInternal is
 
     /* ============ ERC-7201 ============ */
     function _getAllowlistModuleInternalStorage() internal pure returns (AllowlistModuleInternalStorage storage $) {
+        bytes32 location = AllowlistModuleInternalStorageLocation;
         assembly {
-            $.slot := AllowlistModuleInternalStorageLocation
+            $.slot := location
         }
     }
 }

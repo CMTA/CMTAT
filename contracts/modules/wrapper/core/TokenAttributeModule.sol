@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
-pragma solidity ^0.8.24;
+pragma solidity ^0.8.35;
 
 /* ==== OpenZeppelin === */
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
@@ -25,8 +25,7 @@ abstract contract TokenAttributeModule is Initializable, IERC3643ERC20Base {
     event Symbol(string indexed newSymbolIndexed, string newSymbol);
 
     /* ============ ERC-7201 ============ */
-    // keccak256(abi.encode(uint256(keccak256("CMTAT.storage.TokenAttributeModule")) - 1)) & ~bytes32(uint256(0xff))
-    bytes32 private constant TokenAttributeModuleStorageLocation = 0xc541cfc06cfa9bb7e38e614bc9457bd7310b58a2a620e4f19164873143c76d00;
+    bytes32 private constant TokenAttributeModuleStorageLocation = bytes32(erc7201("CMTAT.storage.TokenAttributeModule"));
     /* ==== ERC-7201 State Variables === */
     struct TokenAttributeModuleStorage {
         // We don't use the underlying token standard's name/symbol because we can not modify them
@@ -111,8 +110,9 @@ abstract contract TokenAttributeModule is Initializable, IERC3643ERC20Base {
 
     /* ============ ERC-7201 ============ */
     function _getTokenAttributeModuleStorage() private pure returns (TokenAttributeModuleStorage storage $) {
+        bytes32 location = TokenAttributeModuleStorageLocation;
         assembly {
-            $.slot := TokenAttributeModuleStorageLocation
+            $.slot := location
         }
     }
 }

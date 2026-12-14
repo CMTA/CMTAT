@@ -90,6 +90,13 @@ To build a CMTAT-flavored ERC-721 or ERC-1155, extend `CMTATBaseGeneric`. A mock
 
 CMTAT implements [ERC-7201](https://eips.ethereum.org/EIPS/eip-7201) for namespaced storage, making upgradeable storage layout predictable and collision-free.
 
+Each slot is computed by the compiler with the `erc7201` builtin (Solidity 0.8.35+) from the namespace written next to the constant, `CMTAT.storage.<Module>` (for example `erc7201("CMTAT.storage.PauseModule")`), with two exceptions kept as deployed:
+
+- `DebtEngineModule` derives from `"DebtEngineModule"`, without the `CMTAT.storage.` prefix.
+- `DocumentERC1643Module` is a fixed literal that does **not** derive from `"CMTAT.storage.DocumentERC1643Module"` (which would give `0x105ec99312171da7d0855ccbc168a505e8ff4d7173a202852970008b9f65b600`).
+
+Do not "align" either of them with the other modules: the slot would move and an upgraded proxy would lose that module's state. `test/proxy/general/StorageSlots.test.js` pins both.
+
 | Module | Storage Variable | bytes32 Slot |
 |---|---|---|
 | AllowlistModuleInternal | `AllowlistModuleInternalStorageLocation` | `0x53076eaf2d1e2f915f2e0487c9f92cca686c37fd47bf11f95f0da313b2809800` |
@@ -99,11 +106,12 @@ CMTAT implements [ERC-7201](https://eips.ethereum.org/EIPS/eip-7201) for namespa
 | TokenAttributeModule (`name`/`symbol`) | `TokenAttributeModuleStorageLocation` | `0xc541cfc06cfa9bb7e38e614bc9457bd7310b58a2a620e4f19164873143c76d00` |
 | PauseModule | - | `0xab1527b6135145d8da1edcbd6b7b270624e17f2b41c74a8c746ff388ad454700` |
 | DocumentEngineModule | `DocumentEngineModuleStorageLocation` | `0xbd0905600c85d707dc53eba2e146c1c2527cd32ac3ff6b86846155151b3e2700` |
-| DocumentERC1643Module | `DocumentERC1643ModuleStorageLocation` | `0x24fbb1cf6345ced60d5278ef6f68f4f7576fd9068704b4c8f1eec8f0bbd8a200` |
+| DocumentERC1643Module (literal, see above) | `DocumentERC1643ModuleStorageLocation` | `0x24fbb1cf6345ced60d5278ef6f68f4f7576fd9068704b4c8f1eec8f0bbd8a200` |
 | ExtraInformationModule | `ExtraInformationModuleStorageLocation` | `0xd2d5d34c4a4dea00599692d3257c0aebc5e0359176118cd2364ab9b008c2d100` |
 | SnapshotEngineModule | `SnapshotEngineModuleStorageLocation` | `0x1387b97dfab601d3023cb57858a6be29329babb05c85597ddbe4926c1193a900` |
 | CCIPModule | `CCIPModuleStorageLocation` | `0x364fbfd89c0eee55bbc8dd10b1a9bf3e04fba9f3ee606f4c79a82f9941ad7a00` |
 | DebtModule | `DebtModuleStorageLocation` | `0xf8a315cc5f2213f6481729acd86e55db7ccc930120ccf9fb78b53dcce75f7c00` |
+| DebtEngineModule (namespace `DebtEngineModule`) | `DebtEngineModuleStorageLocation` | `0xcd6e7f8fdfee4389651c62f4d8dd0b8f0f4b97b1582a8419b0c53664203c6d00` |
 | ERC7551Module | `ERC7551ModuleStorageLocation` | `0x2727314c926b592b6f70e7d6d2e4677ebcac070f293306927f71fe77858eec00` |
 | HolderListModule (HolderList variants only) | `HolderListModuleStorageLocation` | `0x93edd3717dec98b474d42a698cc89715a70e7eaf60a2dff7170cc742b7b8ca00` |
 | OZ `EIP712Upgradeable` | `EIP712StorageLocation` | `0xa16a46d94261c7517cc8ff89f61c0ce93598e3c849801011dee649a6a557d100` |
